@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=1.02in,bottom=1.05in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,url,fancyhdr}
+\definecolor{ink}{RGB}{21,55,87}
+\definecolor{sea}{RGB}{0,103,104}
+\definecolor{grey}{RGB}{78,91,99}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (The sharp constant for partial pivoting on orthogonal matrices) /Author (dIHlHIb)}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{grey}{Orthogonal growth under partial pivoting}}
+\fancyhead[R]{\small\textcolor{sea}{dIHlHIb}}
+\fancyfoot[C]{\small\textcolor{grey}{\thepage}}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\raggedbottom
+\newcommand{\sect}[1]{\section{\color{ink}#1}}
+\newcommand{\head}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcommand{\opening}[1]{\thispagestyle{plain}
+{\Large\bfseries\color{ink}#1\par}
+{\normalsize dIHlHIb\quad\textcolor{grey}{24 December 2026}\par}
+\vspace{5pt}{\color{sea}\hrule height .9pt}\vspace{6pt}}
+\newcommand{\disclose}{\smallskip\par{\small\head{Disclosure.}Proofs, programs and text were produced with heavy use of AI systems. Independent AI reviews re-derived the proofs. No human expert or journal has reviewed this work.\par}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+
+\opening{The sharp constant for partial pivoting\\on orthogonal matrices}
+
+\head{Abstract.}In exact Gaussian elimination the worst element growth on real orthogonal matrices of order \(n\) is asymptotic to \((2/3)2^{n-1}\). The same equivalent holds for the largest excess over complete pivoting on the same input. The proof bounds the final pivot and the input scale together. A change in one off-diagonal block preserves the pivot to leading order while reducing the largest entry of the orthogonal factor. The construction works in both parities. A vanishing perturbation at each fixed order covers any choice among tied pivots.
+
+\sect{Prior work and the questions}
+Write \(\mu(A)=\max_{i,j}|A_{ij}|\). For a nonsingular real matrix, growth is the maximum of \(\mu\) over all successive active matrices, including the input and the last scalar, divided by \(\mu(A)\). Denote it by \(P(A)\) for maximum-modulus pivoting in the current column and \(C(A)\) for maximum-modulus pivoting in the entire active matrix. Write \(O(n)=\{Q\in\R^{n\times n}:Q^TQ=I\}\).
+
+Barlow and Zha [1] treated spectral-norm growth. Right multiplication by an invertible upper triangular matrix preserves the partial-pivot comparisons, a useful route to orthogonal examples. For element growth Peca-Medlin [2] analyzed the orthogonal factor of the unit lower triangle with all strict lower entries \(-1\). Here are the conjectured statements in our notation, with locators in the public v2 PDF.
+\begin{itemize}
+\item Theorem 3.9, (3.18), pp.\ 13--14, reads: for \(n\ge3\) there exists a constant \(c\in[1/\sqrt3,1)\) such that \(g^{\rm GEPP}(O(n))=c\,2^{n-1}(1+o(1))\), where \(g^{\rm GEPP}(O(n))=\sup_{Q\in O(n)}P(Q)\). The text after it asks for ``the precise value for \(c\)'', says that the preceding arguments may suggest \(c\in[1/\sqrt3,2/3]\), and conjectures \(c=1/\sqrt3\).
+\item Remark 3.10, (3.20), proposes optimality of the bound
+\(d_n(O(n))\ge(2^{n-1}/\sqrt3-\sqrt2)(1+o(1))\), where \(d_n(O(n))\) is the maximum of \(P(Q)-C(Q)\) over \(Q\in O(n)\). We address sharpness of its leading coefficient.
+\end{itemize}
+Stepaniants [3] already disproved finite-order extremality of the proposed example by changing one entry at order eight. That result leaves the asymptotic coefficient open. Peca-Medlin's pages report that computer-assisted searches overturned the conjectured extremal matrix, and list continuing work on the asymptotic constant and a student project with Zou on maximal orthogonal growth [4]. We address the asymptotic question.
+
+\head{Theorem 1.}For any tie conventions, with \(s=2^{n-1}\),
+\[
+ \lim_{n\to\infty}\frac{\sup_{Q\in O(n)}P(Q)}s
+ =\lim_{n\to\infty}\frac{\sup_{Q\in O(n)}(P(Q)-C(Q))}s
+ =\frac23 .
+\]
+Both limits hold on \(SO(n)\) as well. In (3.18) this gives \(c=2/3\), the upper endpoint named in [2]. The lower bound in (3.20) stands, and its leading coefficient can be raised from \(1/\sqrt3\) to \(2/3\). Suprema avoid any attainment assumption.
+
+\newpage
+\sect{The last pivot sets the upper bound}
+\head{Lemma 2.}For \(n\ge5\), \(P(Q)/s\le 2/3+4/(3s^2)\).
+
+\head{Proof.}Each partial-pivot multiplier has modulus at most one. Updating an active entry can at most double the preceding maximum. Every entry before the last scalar therefore contributes at most \(1/2\) to \(P(Q)/s\).
+
+Absorb the row permutations into \(Q\), and write \(Q=LU\) with \(L\) unit lower triangular and \(|L_{ij}|\le1\). Let \(\gamma\) be the last row of \(L^{-1}\). From \(\gamma Q=U_{nn}e_n^T\) we have \(|U_{nn}|=\norm{\gamma}_2\) and \(Qe_n=\gamma^T/U_{nn}\). Put \(x_j=|\gamma_j|/s\), \(M=\max_j x_j\). In particular \(\mu(Q)\ge sM/\norm{\gamma}_2\), so
+\[
+ \frac{|U_{nn}|}{s\mu(Q)}\le \frac{\sum_{j=1}^n x_j^2}{M}.
+\]
+Now \(x_n=1/s\), and \(\gamma L=e_n^T\) gives \(x_j\le\sum_{i>j}x_i\), hence \(x_j\le 2^{-j}\) for \(j<n\). If \(M\le1/8\), the ratio is at most \(3M+\sum_{j\ge4}x_j\le1/2\). Otherwise, summing the geometric tail gives the following upper bounds, with \(r=2/(3s^2)\) correcting \(\sum_{j=n}^\infty4^{-j}\) to \(1/s^2\).
+\[
+ \begin{array}{cl}
+ 1/8\le M\le1/4 & 2M+(1/48+r)/M,\\
+ 1/4\le M\le1/2 & M+(1/12+r)/M .
+ \end{array}
+\]
+Both functions are convex. The three endpoint values are \(5/12+8r,\ 7/12+4r,\ 2/3+2r\). The last is largest for \(n\ge5\).\finish
+
+\sect{The cost of complete pivoting}
+We include the classical determinant argument to make the signed comparison self-contained. Scale the input to \(\mu=1\). Let \(a_i\) be the absolute complete pivots and fix \(k>1\). In the active matrix at step \(k-j+1\), take the rows and columns selected from that step through \(k\). This minor has absolute determinant \(\prod_{i=k-j+1}^k a_i\) by elimination. Its entries have modulus at most \(a_{k-j+1}\). Hadamard's inequality (volume is at most the product of row lengths) gives, for \(b_j=\log a_{k-j+1}\), \(\bar b_j=j^{-1}\sum_{i=1}^j b_i\),
+\[
+ b_j\ge\bar b_{j-1}-\frac{j\log j}{2(j-1)},\qquad
+ \bar b_j\ge \bar b_{j-1}-\frac{\log j}{2(j-1)} \qquad (2\le j\le k).
+\]
+Use the first inequality at \(k\), where \(b_k=\log a_1=0\), and sum the second through \(k-1\). Then \(\log a_k=b_1\le O(\log^2 n)\). Since the pivots attain every active maximum, uniformly \(C\le\exp(O(\log^2 n))=o(s)\).
+
+\newpage
+\sect{A perturbation far below the diagonal}
+Set \(n=m+b\), \(b\in\{m,m+1\}\), \(m\ge6\). Let \(A_k\) have ones on its diagonal, minus ones below, and zeros above. Take \(Z=I_m\) for even \(n\). For odd \(n\) append to \(I_m\) a duplicate of row \(h=\lfloor m/2\rfloor+1\) to form \(Z\). With \(\delta=7/4\), define
+\[
+ B=-{\bf1}_b{\bf1}_m^T+\delta Z,\qquad
+ L=\begin{pmatrix}A_m&0\\ B&A_b\end{pmatrix},\qquad L=QR,
+\]
+where \(R\) is upper triangular with positive diagonal and \(Q\) is orthogonal. The \(m\) or \(m+1\) modified entries of \(L\) are all \(3/4\).
+
+\head{Admissible elimination.}Since \(Q=LR^{-1}\), eliminating \(Q\) in order gives multipliers \(L_{ij}\) with \(i>j\). Indeed after the preceding columns are eliminated, the active column \(j\) consists of the diagonal pivot times \((1,L_{j+1,j},\ldots,L_{nj})^T\). Its first entry is an allowed partial pivot. We use this order until the end of the proof.
+
+\head{Size of the pivot.}The entries of \(A_k^{-1}\) below the diagonal are \(2^{i-j-1}\), by summing previous entries in each column. If \(g\) is the last row of \(A_b^{-1}\), the last inverse row of \(L\) is \((-gBA_m^{-1},g)\). Relative to \(A_n^{-1}\) its change is
+\[
+ \gamma-\gamma^0=(-\delta gZA_m^{-1},0).
+\]
+At coordinate \(j\le m\), the identity part of \(Z\) costs at most
+\(\delta\sum_{i=j}^m 2^{b-i}2^{i-j}\le\delta m2^{b-j}\).
+The extra row in odd order costs at most \(\delta 2^{m-j}\), since \(g_b=1\).
+Consequently \(\norm{\gamma-\gamma^0}_2/s=O(m2^{-m})\), uniformly in the two shapes. Since \(\gamma^0_j/s=2^{-j}\) for \(j<n\) and \(\gamma^0_n/s=1/s\),
+\[
+ \frac{\norm{\gamma}_2}{s}=\frac1{\sqrt3}+O(m2^{-m}),\qquad
+ |Q_{1n}|=\frac{|\gamma_1|}{\norm{\gamma}_2}
+ =\frac{\sqrt3}2+O(m2^{-m}).
+\]
+
+\head{What remains to show.}The raw pivot is nearly as large as in the original example. To reach \(2/3\), we need the input maximum to be only \(\sqrt3/2+o(1)\). In particular, controlling the last column alone would leave a gap. The modified subspace
+\[
+ S=\{(v,y)=(A_m x,Bx):x\in\R^m\}
+\]
+contains the first \(m\) columns of \(Q\), and every other column belongs to \(S^\perp\). We next control both spaces by estimates independent of the choice of bases, with one exceptional coordinate handled using \(Q_{1n}\).
+
+\newpage
+\sect{Uniform control of the input scale}
+\head{Unit vectors in \(S\).}Put \(u=\sum_i x_i\). The first \(m\) entries of \(y\) form \((\delta I-{\bf1}{\bf1}^T)x\). The least singular value of this map is \(\delta\) since \(m\ge6\), so \(\norm{x}_2\le\norm{y}_2/\delta\). For each \(v_i\), choose a neighbor \(v_j\). Differences \(v_k-v_{k+1}=2x_k-x_{k+1}\) give
+\[
+ |v_i|\le |v_j|+\frac{\sqrt5}{\delta}\norm y_2
+ \le\sqrt{1+5/\delta^2}\sqrt{1-v_i^2},\qquad
+ v_i^2\le\frac{\delta^2+5}{2\delta^2+5}=\frac{129}{178}<\frac34 .
+\]
+Summing the first \(m\) entries of \(y\) gives \(|u|\le\sqrt m\,\norm y_2/(m-\delta)\). With \(u_i=\sum_{j\le i}x_j\), we have \(v_i=2x_i-u_i\) and \(u_{i-1}=(u_i-v_i)/2\). Substitution yields
+\[
+ 2x_i=v_i-\sum_{\ell=i+1}^{m}2^{i-\ell}v_\ell+2^{i-m}u .
+\]
+The coefficient vector of \(v\) has norm at most \(2/\sqrt3\). Thus each bottom coordinate, including the duplicate, satisfies
+\(
+ |y_i|\le(\delta/\sqrt3)\sqrt{1-y_i^2}+O(m^{-1/2}).
+\)
+The uniform upper limit of the squares is at most \(\delta^2/(3+\delta^2)=49/97<3/4\).
+
+\head{Unit vectors \(w\) in \(S^\perp\).}For any nonzero \(D\in S\), projection orthogonal to \(D\) gives \(w_k^2\le1-D_k^2/\norm D_2^2\). Take \(D_i\) to be column \(i\) minus column \(i+1\) of \(L\), \(1\le i<m\). Its top part is \(e_i-2e_{i+1}\) and its bottom part is \(\delta(e_i-e_{i+1})\), with the entry at \(h\) repeated in odd order.
+\begin{itemize}
+\item For any top coordinate except the first, choose \(D_i\) having coefficient \(-2\) there. Its squared norm is at most \(5+3\delta^2<16\).
+\item For any ordinary bottom coordinate take an incident difference avoiding the repeated index, if present. Such a neighbor exists because \(3\le h\le m-2\). The removed squared projection is \(\delta^2/(5+2\delta^2)>1/4\).
+\item At the two occurrences of \(h\) in odd order use \(D_{h-1}-D_h\). The top and bottom squared norms are \(14\) and \(10\delta^2\). The fraction removed at either occurrence is \(4\delta^2/(14+10\delta^2)>1/4\).
+\end{itemize}
+In row one of \(Q\), the squares outside the last column sum to \(1-Q_{1n}^2\to1/4\). All competing entries therefore stay uniformly below \(\sqrt3/2\) in modulus for large \(n\).
+
+\newpage
+\sect{Conclusion of the proof}
+For all sufficiently large orders \(\mu(Q)=|Q_{1n}|\). Thus the last pivot alone gives
+\[
+ \frac{|U_{nn}|}{s\mu(Q)}=\frac{\norm\gamma_2^2}{s|\gamma_1|}
+ =\frac23+O(m2^{-m}).
+\]
+For a tie rule that might swap rows, replace \(L\) by \(I+(1-\eta)(L-I)\) with \(0<\eta<1\) before taking QR. The desired pivots now win strictly. For each fixed order the positive-diagonal QR factorization varies continuously as \(\eta\downarrow0\), as do the entries in the specified elimination order since every pivot stays nonzero at the endpoint. Hence the same lower bound holds for the supremum. This takes the small-perturbation limit first. The orthogonal factors already have determinant \(+1\) because both triangular determinants are positive. Combining this construction with Lemma 2 and the uniform complete-pivot bound proves Theorem 1.\finish
+
+\sect{Finite checks and limits}
+The accompanying programs use rational comparisons of squares. One builds integer column directions by orthogonalizing \(4L\), tracks each column's normalization separately and checks every active maximum during elimination. The other uses the inverse block formula and orthogonalizes its rows backwards. This recovers the same directions because \(L^{-1}=R^{-1}Q^T\) with positive diagonal in \(R^{-1}\). Here \(z=(P(Q)/2^{n-1})^2\) with diagonal-first ties. Entries are truncated to nine places.
+\begin{center}
+\setlength{\tabcolsep}{12pt}\begin{tabular}{rrrr}
+\toprule \(n\)&\(z\)&\(n\)&\(z\)\\\midrule
+12&0.359878116&13&0.368091922\\
+24&0.441916243&25&0.442099690\\
+40&0.444428620&41&0.444429360\\
+64&0.444444438&65&0.444444438\\\bottomrule
+\end{tabular}
+\end{center}
+The proof specifies neither a finite-order maximizer nor a sharp second term. It concerns exact element growth. It supplies no claim about typical inputs or floating-point tie handling.
+
+\disclose
+
+{\small\raggedright
+\head{References}\par
+[1] J. L. Barlow and H. Zha, Growth in Gaussian elimination, orthogonal matrices, and the 2-norm, SIAM J. Matrix Anal. Appl. 19 (1998), 807--815.
+\url{https://doi.org/10.1137/S0895479896309912}.\par
+[2] J. Peca-Medlin, Growth factors of orthogonal matrices and local behavior of Gaussian elimination with partial and complete pivoting, SIAM J. Matrix Anal. Appl. 45 (2024), 1599--1620. \url{https://arxiv.org/pdf/2308.16146v2}.\par
+[3] G. Stepaniants, OpenProblemsInNLA, IE-05 (2026).\par
+\url{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/126}.\par
+[4] J. Peca-Medlin, research and teaching listings, accessed 24 December 2026.
+\url{https://sites.google.com/view/john-peca-medlin/research} and
+\url{https://sites.google.com/view/john-peca-medlin/teaching}.
+}
+\end{document}

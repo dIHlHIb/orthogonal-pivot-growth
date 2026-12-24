@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the article for the proof and this software for the checks."
+type: software
+title: "The sharp constant for partial pivoting on orthogonal matrices (verification programs)"
+authors:
+  - name: "dIHlHIb"
+license: MIT
+version: "1.0.0"
+preferred-citation:
+  type: manuscript
+  title: "The sharp constant for partial pivoting on orthogonal matrices"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
