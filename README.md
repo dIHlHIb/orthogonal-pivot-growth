@@ -18,6 +18,10 @@ python3 -B check.py
 
 [Forward elimination](forward.py) compares every active maximum and verifies the multipliers. [Reverse orthogonalization](reverse.py) builds inverse rows separately. The script checks agreement for eight orders and prints the squared normalized growth truncated to nine decimal places. At order 64 it prints 0.444444438.
 
+## Lean checks
+
+Run `sh check.sh` with Lean 4.19.0 and Std. Theorem 1 is **not** proved in Lean. The LU and QR reductions, control of every column in general, arbitrary tie rules and the complete-pivot comparison remain outside. Lean proves the inverse-row bound in Lemma 2 in common integer units, and convergence to 2/3 for the last-column ratio from the explicit two-block formula in both parities. It checks all eight truncations for that ratio and verifies full diagonal-first elimination on orthogonal witnesses at orders 12, 13, 24 and 25. [Coverage and theorem names](STATUS.md).
+
 ## Limits
 
 These tests use exact arithmetic and diagonal-first ties. The proof covers arbitrary tie choices via suprema. Finite optimality, practical rounding errors and typical performance remain outside the claim.
