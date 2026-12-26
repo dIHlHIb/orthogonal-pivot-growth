@@ -472,3 +472,63 @@ theorem table :
 
 #print axioms table
 end Pivot
+
+namespace Pivot
+
+-- The first entry alone will dominate the other columns.
+def leading (m b : Nat) := (modified m b).headD 0
+
+theorem peakSq (xs : List Nat) : peak xs * peak xs ≤ energy xs := by
+  induction xs with
+  | nil => decide
+  | cons x xs ih =>
+    rw [peak,energy]
+    cases Nat.le_total x (peak xs) with
+    | inl h => rw [Nat.max_eq_right h]; omega
+    | inr h => rw [Nat.max_eq_left h]; omega
+
+private theorem firstArithmetic (S D A E : Nat) (d : 0 < D) (h : 480*D ≤ S)
+    (hp : S ≤ 2*A+2*D) (he : 3*E ≤ S*S+32) :
+    0 < A ∧ 74*E < 100*(A*A) := by
+  have near : 100*S ≤ 201*A := by omega
+  have a := Nat.mul_le_mul near near
+  rw [Nat.mul_assoc, Nat.mul_left_comm S 100, Nat.mul_assoc 201, Nat.mul_left_comm A 201] at a
+  have t := Nat.mul_le_mul (show 200 ≤ A by omega) (show 200 ≤ A by omega)
+  omega
+
+theorem firstShare {m b : Nat} (hm : 2000 ≤ m) (shape : b=m ∨ b=m+1) :
+    let xs := modified m b
+    let a := leading m b
+    0 < energy xs ∧ peak xs = a ∧ 74*energy xs < 100*(a*a) := by
+  have h := enough (k := 40) (by decide) (show 42*40 ≤ m by omega)
+    (show 0 < b by omega)
+  have d : 0 < budget m b :=
+    Nat.mul_pos (by decide) (Nat.mul_pos (Nat.succ_pos _) (Nat.pow_pos (by decide)))
+  have u := noIncrease (m := m) (by omega) shape 0 (m+b-1) (by omega)
+  have e := (exactRow 4 (m+b-1)).2.2.2
+  have hp : 2^(m+b-1)*4 ≤ 2*leading m b+2*budget m b := by
+    have l := lossBound shape 0
+    unfold leading modified
+    rw [show m+b-1 = (m+b-2)+1 by omega, baseline, change, List.headD_cons,
+      (exactRow 4 (m+b-2)).2.2.1, Nat.pow_succ, Nat.mul_two, Nat.add_mul]
+    omega
+  have t := firstArithmetic _ _ _ (energy (modified m b)) d h hp (by unfold modified; omega)
+  dsimp only [leading,modified] at t ⊢
+  generalize change (loss m b) 0 (baseline 4 (m+b-1)) = xs at t ⊢
+  cases xs with
+  | nil => simp at t
+  | cons x xs =>
+    rw [List.headD_cons,energy] at t
+    rw [List.headD_cons,energy,peak]
+    have := Nat.mul_pos t.1 t.1
+    have hle : peak xs ≤ x := by
+      apply Nat.le_of_not_gt
+      intro hc
+      have hh := Nat.mul_le_mul (show x ≤ peak xs by omega) (show x ≤ peak xs by omega)
+      have := peakSq xs
+      omega
+    rw [Nat.max_eq_left hle]
+    omega
+
+#print axioms firstShare
+end Pivot

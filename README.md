@@ -20,7 +20,11 @@ python3 -B check.py
 
 ## Lean checks
 
-Run `sh check.sh` with Lean 4.19.0 and Std. Theorem 1 is **not** proved in Lean. The LU and QR reductions, control of every column in general, arbitrary tie rules and the complete-pivot comparison remain outside. Lean proves the inverse-row bound in Lemma 2 in common integer units, and convergence to 2/3 for the last-column ratio from the explicit two-block formula in both parities. It checks all eight truncations for that ratio and verifies full diagonal-first elimination on orthogonal witnesses at orders 12, 13, 24 and 25. [Coverage and theorem names](STATUS.md).
+Theorem 1 is **not** proved in Lean. The LU and QR reductions, the step from real orthogonal factors to the integer column model below, arbitrary tie rules, the determinant sign and the complete-pivot comparison remain outside. Run `sh check.sh` with Lean 4.19.0 and Std.
+
+Lean proves the inverse-row bound in Lemma 2 in common integer units, and convergence to 2/3 for the last-column ratio from the explicit two-block formula in both parities. It checks all eight truncations for that ratio and verifies full diagonal-first elimination on orthogonal witnesses at orders 12, 13, 24 and 25.
+
+It also proves the column comparison of Section 5 in a model with integer directions. For block size m ≥ 2000, at orders 2m and 2m+1, after normalization the first entry of the last column strictly dominates every entry of every competing direction. Competing directions lie in the span of the first m columns, or in its orthogonal complement with the first-row budget as a hypothesis. For every k ≥ 1 and m ≥ max(2000, 42k) the resulting ratio differs from 2/3 by at most 1/(3k). [Coverage and theorem names](STATUS.md).
 
 ## Limits
 
